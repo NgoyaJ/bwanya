@@ -1,0 +1,1360 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "bwanya-import.schema.json",
+  "title": "Bwanya Importformat v1",
+  "description": "Daten, kein Code. Unbekannte Felder werden von Bwanya mit Hinweis ignoriert. Importierte Quellen gelten immer als „noch nicht geprüft“.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "packageType"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "packageType": {
+      "enum": [
+        "learningContent",
+        "curriculum"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "maxLength": 20
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "curriculum": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 3000
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "weeksPerYear": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 104
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": true
+    },
+    "phases": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "goal": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "fromWeek": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "toWeek": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "number",
+          "title"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "subjects": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "modules": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "title"
+              ],
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "weeks": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "theme": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "phase": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        },
+        "required": [
+          "number",
+          "title"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "lessons": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "weekNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "dayOfWeek": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "subtitle": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "objective": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "intro": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "durationMin": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 240
+          },
+          "difficulty": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "materials": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 60000
+          },
+          "reflectionPrompts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 10000
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "personIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "conceptIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "eventIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "contentState": {
+            "type": "string",
+            "enum": [
+              "outline",
+              "drafted",
+              "ready"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "planned",
+              "prepared"
+            ]
+          },
+          "activities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "title": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "listen",
+                    "video",
+                    "write",
+                    "handwriting",
+                    "research",
+                    "conversation",
+                    "debate",
+                    "language",
+                    "geography",
+                    "timeline",
+                    "practice",
+                    "reflection",
+                    "quiz",
+                    "flashcards",
+                    "free"
+                  ]
+                },
+                "minutes": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 240
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "analog",
+                    "digital",
+                    "either"
+                  ]
+                },
+                "instructions": {
+                  "type": "string",
+                  "maxLength": 5000
+                },
+                "priority": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3
+                },
+                "screenFree": {
+                  "type": "boolean"
+                },
+                "group": {
+                  "type": "string",
+                  "enum": [
+                    "input",
+                    "application",
+                    "retrieval"
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "kind",
+                "minutes",
+                "mode"
+              ],
+              "additionalProperties": true
+            }
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://",
+            "description": "Nur http(s)-Adressen."
+          },
+          "author": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "publisher": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "publishedAt": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "accessedAt": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "website",
+              "youtube",
+              "podcast",
+              "study",
+              "book",
+              "article",
+              "documentary",
+              "bible",
+              "person",
+              "historical",
+              "question",
+              "observation",
+              "other",
+              "material"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "passage": {
+            "type": "string",
+            "maxLength": 5000
+          },
+          "accessStatus": {
+            "type": "string",
+            "enum": [
+              "accessible",
+              "paywall",
+              "unavailable",
+              "unknown"
+            ]
+          },
+          "lessonIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 60000
+          },
+          "reviewStatus": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "rating": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "reliability": {
+            "type": "object",
+            "properties": {
+              "significance": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "conflicts": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "method": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "limitations": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "persons": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "altNames": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "born": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "died": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "birthYear": {
+            "type": "integer",
+            "minimum": -300000,
+            "maximum": 3000,
+            "description": "Negativ = vor Christus (z. B. -44). Es gibt kein Jahr 0."
+          },
+          "deathYear": {
+            "type": "integer",
+            "minimum": -300000,
+            "maximum": 3000,
+            "description": "Negativ = vor Christus (z. B. -44). Es gibt kein Jahr 0."
+          },
+          "approxLife": {
+            "type": "boolean"
+          },
+          "origin": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "epoch": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "field": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "bio": {
+            "type": "string",
+            "maxLength": 8000
+          },
+          "significance": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "ideas": {
+            "type": "string",
+            "maxLength": 6000
+          },
+          "events": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "controversies": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "assessments": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "lessonIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "conceptIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "eventIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "term": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "definition": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "explanation": {
+            "type": "string",
+            "maxLength": 6000
+          },
+          "example": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "counterExample": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "similar": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "distinction": {
+            "type": "string",
+            "maxLength": 3000
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "lessonIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "personIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "eventIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "conceptIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "noteType": {
+            "type": "string",
+            "enum": [
+              "grammar",
+              "pronunciation"
+            ]
+          }
+        },
+        "required": [
+          "term",
+          "definition"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "startYear": {
+            "type": "integer",
+            "minimum": -300000,
+            "maximum": 3000,
+            "description": "Negativ = vor Christus (z. B. -44). Es gibt kein Jahr 0."
+          },
+          "endYear": {
+            "type": "integer",
+            "minimum": -300000,
+            "maximum": 3000,
+            "description": "Negativ = vor Christus (z. B. -44). Es gibt kein Jahr 0."
+          },
+          "approximate": {
+            "type": "boolean"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "event",
+              "period",
+              "epoch"
+            ]
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "lessonIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "personIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "conceptIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          }
+        },
+        "required": [
+          "title",
+          "startYear"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "flashcards": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "term",
+              "vocab",
+              "person",
+              "event",
+              "geo",
+              "question",
+              "connection",
+              "monument"
+            ]
+          },
+          "front": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "back": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "hint": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "lessonId": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "hanzi": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "pinyin": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "german": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "example": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "audioUrl": {
+            "type": "string",
+            "pattern": "^https?://",
+            "description": "Nur http(s)-Adressen."
+          },
+          "langCode": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "front",
+          "back"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "books": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "author": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "language": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "genre": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "totalPages": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20000
+          },
+          "physical": {
+            "type": "boolean"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "list",
+              "reading",
+              "paused",
+              "done",
+              "abandoned"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "author"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "monuments": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "altNames": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "region": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "epoch": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "builtFrom": {
+            "type": "integer",
+            "minimum": -300000,
+            "maximum": 3000,
+            "description": "Negativ = vor Christus (z. B. -44). Es gibt kein Jahr 0."
+          },
+          "builtTo": {
+            "type": "integer",
+            "minimum": -300000,
+            "maximum": 3000,
+            "description": "Negativ = vor Christus (z. B. -44). Es gibt kein Jahr 0."
+          },
+          "builtText": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "builder": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "originalFunction": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "currentFunction": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "significance": {
+            "type": "string",
+            "maxLength": 6000
+          },
+          "features": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "unesco": {
+            "type": "string",
+            "enum": [
+              "none",
+              "listed",
+              "danger",
+              "tentative"
+            ]
+          },
+          "unescoYear": {
+            "type": "integer",
+            "minimum": 1972,
+            "maximum": 2100
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "sourceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "personIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "eventIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "conceptIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "lessonIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "imageSource": {
+            "type": "string",
+            "pattern": "^https?://",
+            "description": "Nur http(s)-Adressen."
+          },
+          "imageLicense": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "imageAuthor": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "imageAlt": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "imageUrl": {
+            "type": "string",
+            "pattern": "^https?://",
+            "description": "Nur http(s)-Adressen."
+          },
+          "imageLicenseUrl": {
+            "type": "string",
+            "pattern": "^https?://",
+            "description": "Nur http(s)-Adressen."
+          },
+          "imageAttributionRequired": {
+            "type": "boolean"
+          },
+          "imageNote": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "assessments": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "self",
+              "diagnostic",
+              "check"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "subject",
+          "level",
+          "date"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "maxScore": {
+            "type": "number",
+            "minimum": 0.0001,
+            "maximum": 1000000
+          },
+          "percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "method": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "observations": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "limitations": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "area",
+          "date",
+          "method"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "summaries": {
+      "type": "array",
+      "maxItems": 5000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "lessonId": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "weekNumber": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "dayOfWeek": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 10000
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

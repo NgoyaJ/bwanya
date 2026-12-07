@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "packageType": "learningContent",
+  "language": "de",
+  "meta": {
+    "title": "Beispielpaket: Quellenarbeit",
+    "generator": "Beispiel in der Bwanya-Anleitung",
+    "note": "Nur ein Formatbeispiel – keine geprüften Inhalte."
+  },
+  "concepts": [
+    {
+      "id": "bsp_primaerquelle",
+      "term": "Primärquelle",
+      "definition": "Ein Dokument oder Objekt aus der untersuchten Zeit selbst, z. B. ein Brief oder eine Urkunde.",
+      "example": "Ein im Original erhaltener Brief.",
+      "distinction": "Eine Sekundärquelle deutet oder fasst Primärquellen zusammen.",
+      "tags": [
+        "quellenkritik"
+      ]
+    },
+    {
+      "id": "bsp_sekundaerquelle",
+      "term": "Sekundärquelle",
+      "definition": "Eine Darstellung, die spätere Autorinnen und Autoren auf Grundlage von Primärquellen verfassen.",
+      "similar": [
+        "Primärquelle"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "bsp_quelle_1",
+      "title": "Beispiel-Webseite zur Quellenkritik",
+      "url": "https://example.org/quellenkritik",
+      "type": "website",
+      "author": "Beispiel",
+      "topic": "Quellenkritik",
+      "note": "Platzhalter – echte Quelle selbst ergänzen und prüfen."
+    }
+  ],
+  "flashcards": [
+    {
+      "kind": "term",
+      "front": "Was unterscheidet eine Primär- von einer Sekundärquelle?",
+      "back": "Die Primärquelle stammt aus der untersuchten Zeit selbst; die Sekundärquelle deutet sie später.",
+      "tags": [
+        "quellenkritik"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "bsp_ereignis",
+      "title": "Beispielereignis (bitte ersetzen)",
+      "startYear": -44,
+      "approximate": true,
+      "kind": "event",
+      "region": "Beispielregion",
+      "description": "Formatbeispiel für negative Jahreszahlen (vor Christus)."
+    }
+  ],
+  "persons": [
+    {
+      "id": "bsp_person",
+      "name": "Beispielperson",
+      "field": "Beispielgebiet",
+      "bio": "Platzhalter – nur mit eigenen, geprüften Angaben füllen.",
+      "sourceIds": [
+        "bsp_quelle_1"
+      ]
+    }
+  ]
+}

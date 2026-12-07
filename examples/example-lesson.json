@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "packageType": "learningContent",
+  "language": "de",
+  "meta": { "title": "Gizeh lesen lernen · Beispiel für eine vollständige Lektion" },
+  "lessons": [
+    {
+      "id": "bsp_gizeh_lektion",
+      "title": "Gizeh lesen lernen",
+      "subtitle": "Was ein Foto zeigt und welche Fragen offenbleiben",
+      "topic": "Historische Quellen, Beobachtung und Deutung",
+      "subject": "Weltgeschichte",
+      "objective": "Du kannst Beobachtung, Schlussfolgerung und offene Frage trennen und zwei geeignete Quellen für die weitere Prüfung benennen.",
+      "intro": "Ein heutiges Foto lässt uns die Form und Lage eines Bauwerks untersuchen. Für Aussagen über seine Entstehung brauchen wir weitere Belege.",
+      "durationMin": 45,
+      "difficulty": 1,
+      "contentState": "ready",
+      "materials": ["Heft und Stift", "Aufnahme der Pyramiden von Gizeh oder ein Ausdruck der Aufnahme"],
+      "activities": [
+        {
+          "title": "Das Bild beschreiben",
+          "kind": "read",
+          "minutes": 12,
+          "mode": "either",
+          "priority": 1,
+          "group": "input",
+          "instructions": "Öffne das verknüpfte Foto oder nutze den Ausdruck. Notiere drei sichtbare Einzelheiten. Verwende zunächst nur Aussagen, auf die du im Bild zeigen kannst. Lies anschließend den Abschnitt „Eine Aufnahme ist ein Ausschnitt“."
+        },
+        {
+          "title": "Belege und Deutungen trennen",
+          "kind": "handwriting",
+          "minutes": 20,
+          "mode": "analog",
+          "priority": 1,
+          "group": "application",
+          "instructions": "Zeichne drei Spalten mit den Überschriften Beobachtung, Deutung und offene Frage. Trage je drei Punkte ein. Formuliere zu zwei Fragen eine Quelle, die bei der Antwort helfen könnte, und begründe deine Wahl ohne Bildschirm."
+        },
+        {
+          "title": "Aus dem Gedächtnis erklären",
+          "kind": "quiz",
+          "minutes": 8,
+          "mode": "analog",
+          "priority": 1,
+          "group": "retrieval",
+          "instructions": "Schließe Text und Bild. Erkläre in drei Sätzen den Unterschied zwischen Beobachtung, Schlussfolgerung und historischer Behauptung. Öffne anschließend deine Notizen und korrigiere eine Stelle."
+        },
+        {
+          "title": "Eine Prüfspur festhalten",
+          "kind": "reflection",
+          "minutes": 5,
+          "mode": "either",
+          "priority": 2,
+          "group": "application",
+          "instructions": "Wähle die offene Frage, die du weiterverfolgen möchtest. Halte im Lernjournal fest, welche Quelle du zuerst prüfen würdest und woran du erkennst, ob sie zur Frage passt."
+        }
+      ],
+      "content": "## Eine Aufnahme ist ein Ausschnitt\n\nEine Fotografie dokumentiert eine Ansicht zu einem bestimmten Zeitpunkt. Blickrichtung, Bildausschnitt und Entfernung beeinflussen die Erscheinung. Zwei Bauwerke können auf dem Bild gleich groß wirken, obwohl sie unterschiedlich hoch oder weit entfernt sind.\n\n## Von der Beobachtung zur Aussage\n\n„Im Bild sind drei große pyramidenförmige Bauwerke erkennbar“ ist eine überprüfbare Bildbeobachtung. Die Annahme, dass sie gleichzeitig entstanden, wäre eine historische Behauptung. Für ihre Prüfung wären etwa datierte archäologische Befunde, Grabungsberichte oder eine Fachpublikation mit nachvollziehbaren Belegen geeignet.\n\n## Ort und Bildquelle\n\nDie verknüpfte Aufnahme stammt von Benjamin Inbar und zeigt das Plateau von Gizeh im Jahr 2023. Der UNESCO-Eintrag ordnet die Pyramidenfelder in den größeren historischen Zusammenhang von Memphis und seiner Nekropole ein. Vergleiche, welche Fragen die Fotografie und der Beschreibungstext jeweils beantworten können.",
+      "reflectionPrompts": [
+        "Welche meiner Aussagen kann ich direkt am Bild nachprüfen?",
+        "Welcher Beleg könnte meiner naheliegendsten Deutung widersprechen?"
+      ],
+      "summary": "Eine heutige Aufnahme ist ein Beleg für eine sichtbare Ansicht. Aussagen über Entstehung und Nutzung benötigen zusätzliche Quellen.",
+      "sourceIds": ["bsp_gizeh_foto", "bsp_memphis_unesco"],
+      "conceptIds": ["bsp_bildbeobachtung"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "bsp_gizeh_foto",
+      "title": "Giza Pyramids Panorama",
+      "type": "material",
+      "author": "Benjamin Inbar",
+      "url": "https://commons.wikimedia.org/wiki/File:Giza_Pyramids_Panorama.jpg",
+      "note": "Fotografie von 2023. CC BY-SA 4.0, siehe Dateiseite. Benötigtes Bildmaterial zur Lektion.",
+      "lessonIds": ["bsp_gizeh_lektion"]
+    },
+    {
+      "id": "bsp_memphis_unesco",
+      "title": "Memphis and its Necropolis – the Pyramid Fields from Giza to Dahshur",
+      "type": "website",
+      "author": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/86/",
+      "lessonIds": ["bsp_gizeh_lektion"]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "bsp_bildbeobachtung",
+      "term": "Bildbeobachtung",
+      "definition": "Eine Beschreibung dessen, was sich in einer konkreten Abbildung direkt zeigen und nachvollziehen lässt.",
+      "lessonIds": ["bsp_gizeh_lektion"]
+    }
+  ],
+  "flashcards": [
+    {
+      "kind": "term",
+      "front": "Warum reichen die Pyramiden auf einer heutigen Aufnahme für eine Datierung nicht aus?",
+      "back": "Das Bild belegt nur eine Ansicht zur Aufnahmezeit. Die Datierung braucht historische oder archäologische Belege.",
+      "lessonId": "bsp_gizeh_lektion"
+    }
+  ]
+}

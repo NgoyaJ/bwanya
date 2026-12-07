@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "packageType": "curriculum",
+  "language": "de",
+  "meta": {
+    "title": "Beispielcurriculum"
+  },
+  "curriculum": {
+    "id": "bsp_curriculum",
+    "title": "Beispiel: Kurzcurriculum",
+    "description": "Zwei Wochen als Formatbeispiel.",
+    "weeksPerYear": 2
+  },
+  "phases": [
+    {
+      "id": "bsp_phase1",
+      "number": 1,
+      "title": "Einstieg",
+      "goal": "Format kennenlernen",
+      "fromWeek": 1,
+      "toWeek": 2
+    }
+  ],
+  "subjects": [
+    {
+      "id": "bsp_subject",
+      "title": "Beispielfach"
+    }
+  ],
+  "weeks": [
+    {
+      "number": 1,
+      "title": "Woche eins",
+      "theme": "Einführung",
+      "phase": 1
+    },
+    {
+      "number": 2,
+      "title": "Woche zwei",
+      "theme": "Vertiefung",
+      "phase": 1
+    }
+  ],
+  "lessons": [
+    {
+      "weekNumber": 1,
+      "dayOfWeek": 1,
+      "title": "Erste Lektion",
+      "topic": "Einführung",
+      "objective": "Orientierung gewinnen.",
+      "subject": "Beispielfach",
+      "contentState": "outline"
+    },
+    {
+      "weekNumber": 1,
+      "dayOfWeek": 2,
+      "title": "Zweite Lektion",
+      "topic": "Vertiefung",
+      "contentState": "outline"
+    }
+  ]
+}

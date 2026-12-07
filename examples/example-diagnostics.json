@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "packageType": "learningContent",
+  "language": "de",
+  "meta": { "title": "Beispiel: Ausgangsdiagnostik", "generator": "Beispiel – alle Werte frei erfunden, bitte durch eigene, dokumentierte Messwerte ersetzen" },
+  "diagnostics": [
+    {
+      "area": "Beispielbereich A",
+      "score": 12,
+      "maxScore": 20,
+      "date": "2026-01-10",
+      "method": "Beispiel-Selbsttest mit 20 Fragen",
+      "observations": "Beispiel: Fakten sicherer als Zusammenhänge.",
+      "limitations": "Beispiel: einmalige Messung, ohne Zeitlimit, keine Prüfungsbedingungen."
+    },
+    {
+      "area": "Beispielbereich A",
+      "score": 15,
+      "maxScore": 20,
+      "date": "2026-04-10",
+      "method": "Beispiel-Selbsttest mit 20 Fragen"
+    },
+    {
+      "area": "Beispielbereich B",
+      "score": 40,
+      "maxScore": 100,
+      "percent": 40,
+      "date": "2026-01-12",
+      "method": "Beispiel-Einstufungstest (andere Skala)"
+    }
+  ]
+}

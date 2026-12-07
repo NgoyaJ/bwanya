@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "packageType": "learningContent",
+  "language": "de",
+  "meta": {
+    "title": "Beispiel: Bauwerke und Ausgangsdiagnostik",
+    "note": "Formatbeispiel – Angaben vor Verwendung selbst prüfen. Bilder werden nicht importiert."
+  },
+  "monuments": [
+    {
+      "id": "bsp_djenne",
+      "name": "Große Moschee von Djenné",
+      "country": "Mali",
+      "location": "Djenné",
+      "region": "Westafrika",
+      "categories": [
+        "sacred",
+        "traditional"
+      ],
+      "lat": 13.905,
+      "lon": -4.555,
+      "unesco": "listed",
+      "unescoYear": 1988,
+      "style": "Lehmbauweise",
+      "features": "Beispieleintrag – Bauzeit, Bedeutung und Quellen selbst ergänzen.",
+      "imageAuthor": "(Urheber eintragen)",
+      "imageLicense": "(Lizenz eintragen)",
+      "tags": [
+        "Beispiel"
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "subject": "Weltgeschichte",
+      "level": 1,
+      "date": "2026-01-05",
+      "basis": "diagnostic",
+      "note": "Eingangsdiagnostik (Beispiel)"
+    }
+  ]
+}
