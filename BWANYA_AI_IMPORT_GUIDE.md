@@ -89,3 +89,16 @@ Die vollständige Beispiellektion `examples/example-lesson.json` enthält Lernte
 - `diagnostics`: nur **dokumentierte** Ergebnisse. Felder: `area`, `score`, `maxScore` (> 0, `score` ≤ `maxScore`), `date`, `method`; optional `percent`, `observations`, `limitations`. Werte **nicht** umrechnen oder schätzen; Originalskala beibehalten. Fehlen Angaben, den Eintrag weglassen statt Zahlen zu erfinden. Beispiel: `examples/example-diagnostics.json` (erfunden, nur zur Anschauung).
 - `monuments`: optional `imageUrl` (nur Verweis; beim Import wird **nichts** heruntergeladen; ladbar sind später nur Adressen auf `upload.wikimedia.org`), `imageLicense`, `imageLicenseUrl`, `imageAuthor`, `imageSource`, `imageAttributionRequired`, `imageNote`. Lizenz/Urheber nur eintragen, wenn belegt; nie als „geprüft“ ausgeben.
 - Wird ein Paket über „Lernpaket importieren“ nach einer Lektion geladen, werden neue Begriffe/Personen/Ereignisse/Bauwerke/Quellen mit der Lektion verknüpft. Sie gelten damit **nicht** als gelernt: Status bleibt „neu“, Quellen „ungeprüft“.
+
+## Bericht für bereits absolvierten Unterricht
+
+Verwende **learningReport** als Pakettyp, wenn der Unterricht tatsächlich stattgefunden hat. Das Objekt **report** braucht eine stabile **id**, das Unterrichtsdatum **date** und den Lernweg **way**. Erlaubt sind **ai**, **human**, **independent** und **retrospective**. Verwende die Lektions-ID aus dem Auftrag. Ohne ID kann die lernende Person in der Vorschau eine vorhandene Lektion auswählen.
+
+- **summary**, **goals** und **activities** dokumentieren, was tatsächlich bearbeitet wurde. **timeBasis** und **time.basis** unterscheiden **reported**, **estimated**, **planned** und **measured**. Fehlende Zeitangaben bleiben offen.
+- **checks** speichert Originalwerte als **score** und **maxScore** sowie **label**, **method**, **origin** und **limitations**. Qualitative Rückmeldungen brauchen keine Punkte. Eine Eigenbewertung auf der Skala 0–5 erfolgt separat.
+- **personalInsight** ist eine tatsächlich geäußerte persönliche Erkenntnis. **tutorFeedback** ist eine Rückmeldung des Tutors. **gaps**, **questions** und **reviewSuggestions** bleiben sichtbare Vorschläge oder offene Anliegen.
+- **evidence** hält die belegte Art der Leistung fest. **related** verweist auf Inhalte. **relationships** enthält ausdrücklich formulierte Beziehungen mit Ursprung und Status. Gemeinsames Auftreten zweier Begriffe belegt noch keine fachliche Beziehung.
+- Resultierende Quellen, Begriffe, Personen, Ereignisse und Karteikarten können auf oberster Ebene beiliegen. Eine Karte kommt nach der ersten bewussten Bewertung in den Wiederholungsplan.
+- Der Abschluss erfolgt nach Bestätigung in Bwanya. Eine bereits übernommene Berichts-ID gehört dauerhaft zu genau einem Bericht.
+
+[Vorbereitete Lektion](examples/example-lesson.json) · [KI-Lernbericht](examples/example-ai-report.json) · [Menschliches Briefing](examples/example-human-briefing.md) · [Menschlicher Lernbericht](examples/example-human-report.json)

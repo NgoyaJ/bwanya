@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "packageType": "learningReport",
+  "language": "de",
+  "meta": {
+    "title": "Simuliertes Lerngespräch mit einer Historikerin"
+  },
+  "report": {
+    "id": "demo-human-neolithikum-2026-03-18",
+    "lessonId": "les_w1_d1",
+    "date": "2026-03-18",
+    "way": "human",
+    "summary": "Im simulierten Lerngespräch wurden die Aussagekraft eines Fundberichts und die Grenzen archäologischer Deutung besprochen.",
+    "tutorFeedback": "Beim Quellenvergleich die Fundlage und spätere Rekonstruktion weiterhin getrennt erläutern.",
+    "personalInsight": "Fundobjekte, dokumentierte Fundlage und spätere Rekonstruktion beantworten unterschiedliche Fragen.",
+    "time": {
+      "minutes": 28,
+      "basis": "estimated"
+    },
+    "questions": [
+      "Welcher Fundzusammenhang stützt die Deutung?"
+    ],
+    "activities": [
+      {
+        "title": "Zwei Beschreibungen einer Fundlage vergleichen",
+        "kind": "conversation",
+        "group": "application",
+        "mode": "analog",
+        "subject": "Weltgeschichte"
+      }
+    ],
+    "checks": [
+      {
+        "label": "Quellenkritik erläutert",
+        "method": "Mündliches Praxisbeispiel",
+        "limitations": "Qualitative Rückmeldung ohne Punkteskala."
+      }
+    ]
+  }
+}

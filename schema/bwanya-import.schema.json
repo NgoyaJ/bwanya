@@ -15,7 +15,8 @@
     "packageType": {
       "enum": [
         "learningContent",
-        "curriculum"
+        "curriculum",
+        "learningReport"
       ]
     },
     "language": {
@@ -55,6 +56,468 @@
       },
       "required": [
         "title"
+      ],
+      "additionalProperties": true
+    },
+    "report": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:\\-]{1,80}$"
+        },
+        "lessonId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "way": {
+          "type": "string",
+          "enum": [
+            "ai",
+            "human",
+            "independent",
+            "retrospective"
+          ]
+        },
+        "tutor": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "personalInsight": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "tutorFeedback": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "gaps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "reviewSuggestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "concept",
+                  "lesson",
+                  "subject",
+                  "person",
+                  "event",
+                  "monument",
+                  "source",
+                  "topic",
+                  "insight",
+                  "question",
+                  "gap",
+                  "application"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 250
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "read",
+                  "listen",
+                  "video",
+                  "write",
+                  "handwriting",
+                  "research",
+                  "conversation",
+                  "debate",
+                  "language",
+                  "geography",
+                  "timeline",
+                  "practice",
+                  "reflection",
+                  "quiz",
+                  "flashcards",
+                  "free"
+                ]
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1440
+              },
+              "timeBasis": {
+                "type": "string",
+                "enum": [
+                  "reported",
+                  "estimated",
+                  "planned",
+                  "measured"
+                ]
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "analog",
+                  "digital"
+                ]
+              },
+              "screenFree": {
+                "type": "boolean"
+              },
+              "medium": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "subject": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "group": {
+                "type": "string",
+                "enum": [
+                  "input",
+                  "application",
+                  "retrieval"
+                ]
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "method": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "maxScore": {
+                "type": "number",
+                "minimum": 0.0001,
+                "maximum": 1000000
+              },
+              "limitations": {
+                "type": "string",
+                "maxLength": 4000
+              },
+              "origin": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "label",
+              "method"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "treated",
+                  "recalled",
+                  "explained",
+                  "connected",
+                  "applied"
+                ]
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "learner",
+                  "aiTutor",
+                  "humanTutor",
+                  "unknown"
+                ]
+              },
+              "ref": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "concept",
+                      "lesson",
+                      "subject",
+                      "person",
+                      "event",
+                      "monument",
+                      "source",
+                      "topic",
+                      "insight",
+                      "question",
+                      "gap",
+                      "application"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "label",
+              "state"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "type": {
+                "type": "string",
+                "enum": [
+                  "related",
+                  "causal",
+                  "temporal",
+                  "comparison",
+                  "crossSubject",
+                  "application",
+                  "source"
+                ]
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "learner",
+                  "aiTutor",
+                  "humanTutor",
+                  "unknown"
+                ]
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "suggested",
+                  "documented",
+                  "checked",
+                  "open"
+                ]
+              },
+              "explanation": {
+                "type": "string",
+                "maxLength": 3000
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+              },
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 200
+                }
+              },
+              "from": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "concept",
+                      "lesson",
+                      "subject",
+                      "person",
+                      "event",
+                      "monument",
+                      "source",
+                      "topic",
+                      "insight",
+                      "question",
+                      "gap",
+                      "application"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": true
+              },
+              "to": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "concept",
+                      "lesson",
+                      "subject",
+                      "person",
+                      "event",
+                      "monument",
+                      "source",
+                      "topic",
+                      "insight",
+                      "question",
+                      "gap",
+                      "application"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "label": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "kind"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "origin",
+              "state",
+              "from",
+              "to"
+            ],
+            "additionalProperties": true
+          }
+        },
+        "time": {
+          "type": "object",
+          "properties": {
+            "minutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1440
+            },
+            "basis": {
+              "type": "string",
+              "enum": [
+                "reported",
+                "estimated",
+                "planned",
+                "measured"
+              ]
+            }
+          },
+          "required": [
+            "minutes",
+            "basis"
+          ],
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "id",
+        "date",
+        "way"
       ],
       "additionalProperties": true
     },
@@ -405,6 +868,10 @@
                 },
                 "screenFree": {
                   "type": "boolean"
+                },
+                "subject": {
+                  "type": "string",
+                  "maxLength": 100
                 },
                 "group": {
                   "type": "string",
@@ -1356,5 +1823,28 @@
       }
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "packageType": {
+            "const": "learningReport"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "report"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "report"
+          ]
+        }
+      }
+    }
+  ]
 }

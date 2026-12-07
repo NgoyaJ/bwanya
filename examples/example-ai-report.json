@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "packageType": "learningReport",
+  "language": "de",
+  "meta": {
+    "title": "Simuliertes Lerngespräch zur Neolithischen Revolution"
+  },
+  "report": {
+    "id": "demo-ai-neolithikum-2026-03-16",
+    "lessonId": "les_w1_d1",
+    "date": "2026-03-16",
+    "way": "ai",
+    "tutor": "Beispiel-Tutor",
+    "summary": "Im simulierten Gespräch wurden Sesshaftigkeit, Vorratshaltung und die Abhängigkeit von regelmäßigen Ernten verglichen.",
+    "goals": [
+      "Vorratshaltung und Sesshaftigkeit in Beziehung setzen"
+    ],
+    "activities": [
+      {
+        "title": "Neolithische Vorratshaltung besprechen",
+        "kind": "conversation",
+        "group": "input",
+        "subject": "Weltgeschichte",
+        "minutes": 22,
+        "timeBasis": "reported",
+        "mode": "digital",
+        "screenFree": false,
+        "medium": "conversation"
+      },
+      {
+        "title": "Eine Skizze zur Ressourcenplanung zeichnen",
+        "kind": "practice",
+        "group": "application",
+        "minutes": 8,
+        "timeBasis": "estimated",
+        "mode": "analog",
+        "medium": "writing"
+      },
+      {
+        "title": "Zwei Kernaussagen ohne Unterlagen erläutern",
+        "kind": "quiz",
+        "group": "retrieval",
+        "minutes": 5,
+        "timeBasis": "reported",
+        "mode": "digital",
+        "screenFree": true
+      }
+    ],
+    "time": {
+      "minutes": 35,
+      "basis": "reported"
+    },
+    "tutorFeedback": "Der Vergleich war schlüssig. Die regionale Vielfalt wurde nur angesprochen.",
+    "personalInsight": "Vorräte schaffen Handlungsspielraum, machen Gemeinschaften aber auch von Lagerung und Ernten abhängig.",
+    "questions": [
+      "Wie veränderte sich Landwirtschaft zwischen verschiedenen Regionen?"
+    ],
+    "gaps": [
+      "Wenige konkrete Beispiele für frühe Bewässerung"
+    ],
+    "reviewSuggestions": [
+      "Begründe mit einem Gegenbeispiel, weshalb Sesshaftigkeit nicht überall zu Landwirtschaft führte."
+    ],
+    "checks": [
+      {
+        "label": "Unmittelbarer Wissensabruf",
+        "method": "Informelle Rückfragen am Ende des Gesprächs",
+        "score": 8.5,
+        "maxScore": 10,
+        "origin": "Simulierter KI-Tutor",
+        "limitations": "Einmalige Prüfung ohne zeitlichen Abstand."
+      }
+    ],
+    "related": [
+      {
+        "kind": "concept",
+        "id": "demo-sesshaftigkeit",
+        "label": "Sesshaftigkeit"
+      }
+    ],
+    "evidence": [
+      {
+        "label": "Vorratshaltung und Ernteabhängigkeit",
+        "state": "explained",
+        "origin": "aiTutor"
+      }
+    ],
+    "relationships": [
+      {
+        "id": "demo-vorratsplanung",
+        "from": {
+          "kind": "concept",
+          "id": "demo-sesshaftigkeit",
+          "label": "Sesshaftigkeit"
+        },
+        "to": {
+          "kind": "application",
+          "label": "Vorratsplanung"
+        },
+        "type": "application",
+        "origin": "learner",
+        "state": "documented",
+        "explanation": "Die lernende Person verband Vorratshaltung mit der Planung für Ernteausfälle."
+      }
+    ]
+  },
+  "concepts": [
+    {
+      "id": "demo-sesshaftigkeit",
+      "term": "Sesshaftigkeit",
+      "definition": "Längerfristige Bindung an einen Wohnort oder eine Siedlung.",
+      "subject": "Weltgeschichte"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "demo-vorratsfrage",
+      "kind": "connection",
+      "front": "Welchen Nutzen und welches Risiko schafft Vorratshaltung?",
+      "back": "Sie federt Ausfälle ab, setzt aber sichere Lagerung und planbare Erträge voraus."
+    }
+  ]
+}
