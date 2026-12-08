@@ -102,3 +102,12 @@ Verwende **learningReport** als Pakettyp, wenn der Unterricht tatsächlich statt
 - Der Abschluss erfolgt nach Bestätigung in Bwanya. Eine bereits übernommene Berichts-ID gehört dauerhaft zu genau einem Bericht.
 
 [Vorbereitete Lektion](examples/example-lesson.json) · [KI-Lernbericht](examples/example-ai-report.json) · [Menschliches Briefing](examples/example-human-briefing.md) · [Menschlicher Lernbericht](examples/example-human-report.json)
+
+
+## Zuordnung ab Bwanya 1.5.1
+
+Verwende für dieselbe Unterrichtsdokumentation dieselbe `report.id`. Bwanya erkennt einen gespeicherten Bericht anhand dieser ID und blockiert die erneute Übernahme. Eine zusätzliche Berichts-ID allein bedeutet keine zusätzliche Lerneinheit.
+
+Existiert für Lektion und Datum Unterricht, entscheidet die lernende Person in der Vorschau, ob der Bericht diese Einheit ergänzt oder eine weitere dokumentiert. Eine vorhandene dokumentierte Dauer hat bei einer Ergänzung Vorrang. Gib Minuten nur mit bekannter Grundlage an und lass unbekannte Werte aus. Die optionale Einordnung `personalInsight` bleibt nach ausdrücklicher Bestätigung im Bericht. Verwende sie nur für tatsächlich von der lernenden Person stammende Aussagen. Tutorinterpretationen gehören zu `tutorFeedback`. Ein Lernbericht erzeugt ab 1.5.1 keinen neuen Journaleintrag.
+
+Prüfergebnisse behalten Originalpunkte, Methode, Herkunft und Einschränkungen. Solche Werte werden einzeln dargestellt. Sie beeinflussen keine Selbsteinschätzung oder Langzeitfestigung automatisch. Das JSON-Schema bleibt Version 1.
